@@ -1,0 +1,49 @@
+# AI Tech Intelligence Radar — 周报模板
+
+## {{ title }}
+
+**覆盖周期**：{{ week_start }} → {{ week_end }}
+**本期采集文章数**：{{ total_articles }} 篇  |  **重点关注**：{{ highlights|length }} 项
+
+---
+
+## 📌 Top 推荐
+
+{% for item in highlights %}
+### {{ loop.index }}. {{ item.title }}
+{% if item.title_zh %}> 🇨🇳 {{ item.title_zh }}{% endif %}
+
+- **综合评分**：{{ "%.1f"|format(item.score) }}/10
+- **推荐理由**：{{ item.reason }}
+- **类别**：{{ item.category }} | **来源**：{{ item.source }}
+
+{% endfor %}
+
+---
+
+## 📊 分类概览
+
+| 类别 | 数量 | 占比 |
+|------|------|------|
+| 新模型 | {{ category_breakdown.model | default(0) }} | |
+| 论文 | {{ category_breakdown.paper | default(0) }} | |
+| 工具 | {{ category_breakdown.tool | default(0) }} | |
+| 技术路线 | {{ category_breakdown.trend | default(0) }} | |
+
+---
+
+## 👀 持续关注列表
+
+{% for item in watch_list %}
+- [{{ item.title }}]({{ item.url }}){% if item.title_zh %} — {{ item.title_zh }}{% endif %} — 评分 {{ "%.1f"|format(item.score) }}/10 — *{{ item.reason }}*
+{% endfor %}
+
+---
+
+## 📝 详细分析
+
+{{ full_body_md }}
+
+---
+
+*本报告由 Tech Radar 自动生成，仅供参考。建议结合团队实际技术栈和当前项目优先级进行二次研判。*

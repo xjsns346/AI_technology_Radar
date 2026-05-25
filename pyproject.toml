@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["api*", "scheduler*", "collector*", "normalizer*", "analyzer*", "reporter*"]
+exclude = ["docker*", "docs*", "web*"]
+
+[project]
+name = "tech-radar"
+version = "0.1.0"
+description = "AI Technology Intelligence Radar"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "sqlalchemy[asyncio]>=2.0.30",
+    "asyncpg>=0.29.0",
+    "pgvector>=0.3.0",
+    "alembic>=1.13.0",
+    "redis[hiredis]>=5.0.0",
+    "celery[redis]>=5.4.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "httpx>=0.27.0",
+    "feedparser>=6.0.0",
+    "beautifulsoup4>=4.12.0",
+    "openai>=1.35.0",
+    "jinja2>=3.1.0",
+    "tenacity>=9.0.0",
+]

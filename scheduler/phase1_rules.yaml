@@ -1,0 +1,75 @@
+# Phase 1: 规则初筛 — 不调 LLM，纯规则判断
+# 所有条件必须同时满足才通过 (标题长度 >= 10, 语言 en/zh, 含任一关键词)
+
+keywords:
+  - ai
+  - llm
+  - gpt
+  - deepseek
+  - openai
+  - model
+  - paper
+  - transformer
+  - diffusion
+  - agent
+  - rag
+  - benchmark
+  - dataset
+  - training
+  - inference
+  - fine-tuning
+  - alignment
+  - reward
+  - rlhf
+  - open-source
+  - release
+  - framework
+  - tool
+  - embedding
+  - vector
+  - search
+  - retrieval
+  - multimodal
+  - vision
+  - audio
+  - video
+  - code-generation
+  - function-calling
+  - agentic
+  - 大模型
+  - 智能体
+  - 训练
+  - 推理
+  - 开源
+
+min_title_length: 10
+languages: [en, zh]
+
+# Phase 1 阈值
+rough_score_screened: 70     # >= 70 → 进入 Phase 2
+rough_score_candidate: 40    # >= 40 and < 70 → 候选池
+# < 40 → discarded
+
+# RSS sources configuration
+rss_sources:
+  - name: "arxiv-cs-rss"
+    type: "rss"
+    enabled: true
+    rss_url: "https://export.arxiv.org/rss/cs"
+    config:
+      max_results: 30
+
+  - name: "arxiv-ai-rss"
+    type: "rss"
+    enabled: true
+    rss_url: "https://export.arxiv.org/rss/cs.AI"
+    config:
+      max_results: 30
+
+  - name: "hn-rss"
+    type: "rss"
+    enabled: true
+    rss_url: "https://news.ycombinator.com/rss"
+    config:
+      keywords: [ai, llm, gpt, openai, deepseek, model, paper, agent, rag, diffusion, transformer, training, inference]
+      max_items: 30

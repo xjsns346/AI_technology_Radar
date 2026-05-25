@@ -1,0 +1,58 @@
+# Information sources configuration
+# Each source provides a name, type, fetch config, and optional filters.
+
+sources:
+  - name: "arxiv-cs"
+    type: "api"
+    enabled: true
+    config:
+      endpoint: "https://export.arxiv.org/api/query"
+      query: "cat:cs.*"
+      max_results: 30
+      sort_by: "submittedDate"
+      sort_order: "descending"
+
+  - name: "arxiv-ai"
+    type: "api"
+    enabled: true
+    config:
+      endpoint: "https://export.arxiv.org/api/query"
+      query: "cat:cs.AI"
+      max_results: 30
+      sort_by: "submittedDate"
+      sort_order: "descending"
+
+  - name: "huggingface-models"
+    type: "api"
+    enabled: true
+    config:
+      endpoint: "https://huggingface.co/api/models"
+      params:
+        sort: "downloads"
+        direction: -1
+        limit: 30
+        filter: "text-generation"
+
+  - name: "huggingface-papers"
+    type: "api"
+    enabled: true
+    config:
+      endpoint: "https://huggingface.co/api/daily_papers"
+      limit: 20
+
+  - name: "github-trending-ai"
+    type: "web"
+    enabled: true
+    config:
+      url: "https://github.com/trending"
+      language: "python"
+      since: "weekly"
+      topics: ["machine-learning", "deep-learning", "nlp", "llm"]
+
+  - name: "hackernews"
+    type: "web"
+    enabled: true
+    config:
+      base_url: "https://hacker-news.firebaseio.com/v0"
+      keywords: ["ai", "llm", "gpt", "openai", "deepseek", "model", "paper"]
+      max_items: 30
